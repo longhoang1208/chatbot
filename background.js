@@ -1,7 +1,7 @@
 (() => {
   const canvas = document.getElementById("hud-ring");
   const ctx = canvas.getContext("2d");
-  const color = a => `rgba(90,255,90,${a})`;
+  const color = a => `rgba(255, 0, 122, ${a})`;
 
   let w, h;
 
@@ -33,7 +33,7 @@
 
   function ticks(r, count, len, alpha) {
     ctx.beginPath();
-    ctx.beginPath([]);
+    ctx.setLineDash([]);
     ctx.lineWidth = 1;
     ctx.strokeStyle = color(alpha);
 
@@ -59,11 +59,14 @@
     ctx.translate(w / 2, h / 2);
     const R = Math.min(w, h) * 0.3;
 
-    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, R * 1.4);
+    const glow = R * 3;
+
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, glow);
     g.addColorStop(0, color(0.25));
+    g.addColorStop(0.5, color(0.15));
     g.addColorStop(1, color(0));
     ctx.fillStyle = g;
-    ctx.fillRect(-R * 1.4, -R * 1.4, R * 2.8, R * 2.8);
+    ctx.fillRect(-glow, -glow, glow * 2, glow * 2);
 
     ring(R * 0.75, 0.25, 1);
     spin(t * 0.2, () => ring(R * 0.85, 0.4, 2, [4, 8]));
