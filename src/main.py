@@ -31,13 +31,6 @@ def get_reponse(user_input: str):
 
 app = FastAPI()
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],    # On personal device testing only
-    allow_methods=["*"],
-    allow_headers=["*"]
-)
-
 @app.get('/')
 def read_root():
     return {"message": "API is working"}
