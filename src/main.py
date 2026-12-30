@@ -1,6 +1,7 @@
 from dotenv import load_dotenv
 from google import genai
 from fastapi import FastAPI
+from fastapi.responses import RedirectResponse
 
 
 load_dotenv()
@@ -27,7 +28,7 @@ app = FastAPI()
 
 @app.get('/')
 def read_root():
-    return {"message": "API is working"}
+    return RedirectResponse("../index.html")
 
 @app.get('/response')
 def read_response(user_input: str):
