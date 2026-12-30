@@ -1,6 +1,7 @@
 from dotenv import load_dotenv
 from google import genai
 from fastapi import FastAPI
+from fastapi import HTTPException
 from fastapi.responses import RedirectResponse
 
 
@@ -9,26 +10,11 @@ client = genai.Client()
 model = "gemini-3.5-flash-lite"
 
 
-def get_reponse(user_input: str, prev_id: str | None = None):
-    try:
-        reply = client.interactions.create(
-            model=model,
-            input=user_input,
-            previous_interaction_id=prev_id
-        )
-
-    except Exception as error:
-        return str(error)
-
-    prev_id = reply.id
-    return {reply.output_text}
-
-
 app = FastAPI()
 
 @app.get('/')
 def read_root():
-    return RedirectResponse("../index.html")
+    return RedirectResponse("/index.html")
 
 @app.get('/response')
 def read_response(user_input: str, prev_id: str | None = None):
@@ -40,7 +26,7 @@ def read_response(user_input: str, prev_id: str | None = None):
         )
 
     except Exception as error:
-        return str(error)
+        print(f"Gemini error: {error}")
+        raise HTTPException(status_code=502, detail="Can not call Gemini API")
 
-    response = reply.output_text
-    return {"response": response, "id": reply.id}
+    return {"response": reply.output_text, "id": reply.id}
