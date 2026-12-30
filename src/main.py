@@ -1,31 +1,25 @@
 from dotenv import load_dotenv
 from google import genai
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
 
 
 load_dotenv()
 client = genai.Client()
-
-class Configuration:
-    prev_id = None
-    model = "gemini-3.5-flash-lite"
-
-CFG = Configuration()
+model = "gemini-3.5-flash-lite"
 
 
-def get_reponse(user_input: str):
+def get_reponse(user_input: str, prev_id: str | None = None):
     try:
         reply = client.interactions.create(
-            model=CFG.model,
+            model=model,
             input=user_input,
-            previous_interaction_id=CFG.prev_id
+            previous_interaction_id=prev_id
         )
 
     except Exception as error:
         return str(error)
 
-    CFG.prev_id = reply.id
+    prev_id = reply.id
     return reply.output_text
 
 
