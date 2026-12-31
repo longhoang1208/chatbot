@@ -12,12 +12,21 @@
     <canvas id="hud-ring"></canvas>
   </div>
 
-  <div id="txt-container">
-    <!-- TESTING CHAT BUBBLES -->
-    <!-- <p class="usr">hello world</p> -->
-    <!-- <p class="bot">hello world</p> -->
+  <div id="chat-area">
+    <div id="txt-container">
+      <!-- TESTING CHAT BUBBLES -->
+      <!-- <p class="usr">hello world</p> -->
+      <!-- <p class="bot">hello world</p> -->
+    </div>
+
+    <div id="usr-inp">
+      <button id="hide-chat" onclick="hideChat()"><img src="./assets/hide.png" alt=""></button>
+      <textarea name="" id="inp-box" placeholder="Say something ..."></textarea>
+      <button id="send-text" onclick="sendText()"><img src="./assets/send.png" alt=""></button>
+    </div>
   </div>
-  <textarea name="" id="usr-inp" placeholder="Say something ..."></textarea>
+
+  <button id="show-chat" onclick="showChat()"><img src="./assets/show.png" alt=""></button>
   
   <script src="./background.js"></script>
   <script src="./app.js"></script>

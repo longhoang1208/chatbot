@@ -1,8 +1,10 @@
 
 
-const inputEl = document.getElementById("usr-inp");
+const inputEl = document.getElementById("inp-box");
 const txtContainerEl = document.getElementById("txt-container");
+
 let prevId = null;
+if (!prevId) txtContainerEl.style.display = "none";
 
 
 function createChatBubble(text, className) {
@@ -13,17 +15,18 @@ function createChatBubble(text, className) {
 }
 
 
-inputEl.addEventListener("keydown", async (event) => {
-  if (event.key !== "Enter" || event.isComposing || inputEl.disabled) return;
-
+async function sendText() {
   const text = inputEl.value.trim();
   if (!text) return;
-  createChatBubble(text, "usr");
-
+  
   console.log(text);
-
+  
   inputEl.value = "";
   inputEl.disabled = true;
+  
+  txtContainerEl.style.display = "flex";
+  createChatBubble(text, "usr");
+  txtContainerEl.scrollTop = txtContainerEl.scrollHeight;
 
   try {
     let url = "https://longhoang1208-chatbot.vercel.app/response?user_input=" + encodeURIComponent(text);
@@ -39,7 +42,8 @@ inputEl.addEventListener("keydown", async (event) => {
     outputText = data.response;
 
     createChatBubble(outputText, "bot");
-    console.log(data);
+    txtContainerEl.scrollTop = txtContainerEl.scrollHeight;
+    // console.log(data);
   
   } catch (error) {
     console.error("Failed to fetch data: ", error.message);
@@ -48,4 +52,25 @@ inputEl.addEventListener("keydown", async (event) => {
     inputEl.disabled = false;
     inputEl.focus();
   }
+}
+
+
+inputEl.addEventListener("keydown", async (event) => {
+  if (event.key !== "Enter" || event.isComposing || inputEl.disabled) return;
+  sendText();
 })
+
+
+const chatAreaEl = document.getElementById("chat-area");
+const hideChatBtnEl = document.getElementById("hide-chat");
+const showChatBtnEl = document.getElementById("show-chat")
+
+function hideChat() {
+  chatAreaEl.style.display = "none";
+  showChatBtnEl.style.display = "inline-block";
+}
+
+function showChat() {
+  chatAreaEl.style.display = "flex";
+  showChatBtnEl.style.display = "none";
+}
