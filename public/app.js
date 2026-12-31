@@ -1,13 +1,24 @@
 
 
 const inputEl = document.getElementById("usr-inp");
+const txtContainerEl = document.getElementById("txt-container");
 let prevId = null;
+
+
+function createChatBubble(text, className) {
+  const newBubble = document.createElement('p');
+  newBubble.className = className;
+  newBubble.textContent = text;
+  txtContainerEl.append(newBubble);
+}
+
 
 inputEl.addEventListener("keydown", async (event) => {
   if (event.key !== "Enter" || event.isComposing || inputEl.disabled) return;
 
   const text = inputEl.value.trim();
   if (!text) return;
+  createChatBubble(text, "usr");
 
   console.log(text);
 
@@ -24,8 +35,11 @@ inputEl.addEventListener("keydown", async (event) => {
     }
 
     const data = await response.json();
-    prevId = data.id
-    console.log(data)
+    prevId = data.id;
+    outputText = data.response;
+
+    createChatBubble(outputText, "bot");
+    console.log(data);
   
   } catch (error) {
     console.error("Failed to fetch data: ", error.message);
