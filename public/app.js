@@ -15,7 +15,7 @@ inputEl.addEventListener("keydown", async (event) => {
   inputEl.disabled = true;
 
   try {
-    let url = "http://127.0.0.1:8000/response?user_input=" + encodeURIComponent(text);
+    let url = "https://longhoang1208-chatbot.vercel.app/response?user_input=" + encodeURIComponent(text);
     if (prevId) url += "&prev_id=" + encodeURIComponent(prevId);
     const response = await fetch(url);
 
