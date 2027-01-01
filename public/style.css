@@ -7,7 +7,9 @@ body {
 }
 
 
+/* ---------------------------------- */
 /* BACKGROUND */
+/* ---------------------------------- */
 #bg-layer {
   position: fixed;
   z-index: -1;
@@ -24,10 +26,35 @@ body {
 
 
 /* ---------------------------------- */
+/* HEADER */
+/* ---------------------------------- */
+#page-header {
+  display: flex;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.6) 70%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  border-bottom: 2px solid rgb(20, 20, 20);
+  height: 6vh;
+  padding: .2cqh 0 .2cqh 3cqw;
+  align-items: center;
+  container-type: size;
+  gap: 2cqw;
+}
+
+#page-header > h1 {
+  color: rgb(255, 202, 225);
+  font-size: 60cqh;
+  font-weight: lighter;
+}
+
+
+/* ---------------------------------- */
 /* CHATTING AREA */
 /* ---------------------------------- */
 #chat-area {
-  width: 50vw;
+  width: 45vw;
   height: fit-content;
 
   display: flex;
@@ -69,21 +96,19 @@ body {
   align-self: flex-end;
 }
 
-#usr-inp > button:hover {
-  cursor: pointer;
-}
+#usr-inp > button:hover { cursor: pointer; }
 
-#hide-chat {
-  background: none;
-}
+#hide-chat { background: none; }
 
 #send-text {
-  background: rgb(255, 125, 99);
-  transition: background-color 0.3s ease-in-out;
+  background-color: rgb(255, 125, 99);
+  transition: background-color 0.2s ease-in-out;
 }
 
-#send-text:hover {
-  background: rgb(87, 58, 255);
+#send-text:hover { background-color: rgb(87, 58, 255); }
+#send-text:active {
+  background: rgb(155, 137, 255);
+  transition: none;
 }
 
 #usr-inp > button > img {
@@ -93,16 +118,18 @@ body {
   object-fit: contain;
 }
 
+#show-chat:hover { cursor: pointer; }
+
 /* INPUT BOX */
 #inp-box {
-  font-size: 2.2cqw;
+  font-size: 2.5cqw;
   color: rgb(255, 253, 207);
   
   background-color: rgba(255, 248, 114, 0.1);
   border-radius: .51em;
   border: solid 1px rgba(255, 248, 114, 0.577);
   
-  width: 50cqw;
+  width: 80cqw;
   min-height: 2.5cqh;
   max-height: 15cqh;
   
@@ -114,13 +141,9 @@ body {
   overflow-y: auto;
 }
 
-#inp-box:focus {
-  outline: none;
-}
+#inp-box:focus { outline: none; }
 
-#inp-box::-webkit-scrollbar {
-  width: .3em;
-}
+#inp-box::-webkit-scrollbar { width: .3em; }
 
 #inp-box::-webkit-scrollbar-track {
   background: rgba(255, 166, 0, 0.2);
@@ -177,8 +200,8 @@ body {
   font-size: 2.2cqw;
 
   width: fit-content;
-  max-width: 50cqw;
   height: fit-content;
+  max-width: 50cqw;
   
   border: 2px solid rgb(255, 237, 192);
   border-radius: 1em;
