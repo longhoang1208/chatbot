@@ -66,11 +66,11 @@ const hideChatBtnEl = document.getElementById("hide-chat");
 const showChatBtnEl = document.getElementById("show-chat")
 
 function hideChat() {
-  chatAreaEl.style.display = "none";
-  showChatBtnEl.style.display = "inline-block";
+  chatAreaEl.classList.add("is-hidden");
+  showChatBtnEl.classList.add("is-visible");
 }
 
 function showChat() {
-  chatAreaEl.style.display = "flex";
-  showChatBtnEl.style.display = "none";
+  chatAreaEl.classList.remove("is-hidden");
+  showChatBtnEl.classList.remove("is-visible");
 }
