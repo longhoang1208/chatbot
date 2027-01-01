@@ -1,3 +1,4 @@
+import os
 from dotenv import load_dotenv
 from google import genai
 from fastapi import FastAPI
@@ -6,15 +7,16 @@ from fastapi.responses import RedirectResponse
 
 
 load_dotenv()
-client = genai.Client()
-model = "gemini-3.5-flash-lite"
+api_key = os.getenv("GEMINI_API_KEY")
+client  = genai.Client(api_key=api_key)
+model   = "gemini-3.5-flash-lite"
 
 
 app = FastAPI()
 
 @app.get('/')
 def read_root():
-    return RedirectResponse("/index.html")
+    return {"message: hello world"}
 
 @app.get('/response')
 def read_response(user_input: str, prev_id: str | None = None):
