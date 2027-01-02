@@ -55,11 +55,12 @@ body {
 /* ---------------------------------- */
 #chat-area {
   width: 70vw;
-  height: fit-content;
+  height: 90vh;
 
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-end;
   gap: 3cqh;
 
   position: absolute;
@@ -67,7 +68,7 @@ body {
 
   left: 50%;
   transform: translateX(-50%);
-  bottom: 5cqh;
+  bottom: 0;
 }
 
 
@@ -82,6 +83,7 @@ body {
   max-height: 15cqh;
 
   margin: 0;
+  margin-bottom: 5cqh;
   justify-content: center;
   align-items: center;
 }
@@ -165,13 +167,11 @@ body {
 
 /* TEXT CONTAINER */
 #txt-container {
-  background-color: rgba(105, 105, 105, 0.241);
   border-radius: 1em;
   
   width: 100cqw;
   height: fit-content;
   
-  max-height: 60vh;
   min-height: 10cqh;
   
   margin: 0;
@@ -197,7 +197,6 @@ body {
 }
 
 #txt-container .bubble {
-  /* color: white; */
   font-size: 2.2cqw;
 
   width: fit-content;
@@ -207,7 +206,6 @@ body {
   border-radius: 1em;
   
   margin: 0;
-  padding: .5em .5em;
 }
 
 #txt-container .bubble.usr {
@@ -217,6 +215,7 @@ body {
   
   max-width: 50cqw;
   margin: 0 2em 0 auto;
+  padding: .5em .5em;
 
   border: 2px solid rgb(255, 237, 192);
   border-bottom-right-radius: 0;
@@ -229,7 +228,7 @@ body {
 
   max-width: calc(100cqw - 2em);
   overflow-wrap: anywhere;
-  margin: 0 2em;
+  padding: .5em 1em;
 
   border-bottom-left-radius: 0;
 }
