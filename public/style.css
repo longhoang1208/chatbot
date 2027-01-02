@@ -287,3 +287,12 @@ body {
   visibility: visible;
   transition: transform .5s ease-out .3s, opacity .5s ease-out .3s, visibility 0s .3s;
 }
+
+
+/* ---------------------------------- */
+/* 3D MODEL */
+/* ---------------------------------- */
+#model-canvas {
+  position: absolute;
+  inset: 0;
+}
