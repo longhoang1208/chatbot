@@ -8,9 +8,16 @@ if (!prevId) txtContainerEl.style.display = "none";
 
 
 function createChatBubble(text, className) {
-  const newBubble = document.createElement('p');
-  newBubble.className = className;
-  newBubble.textContent = text;
+  const newBubble = document.createElement('div');
+  newBubble.className = "bubble";
+  newBubble.classList.add(className);
+
+  if (className === "bot"){
+    const html = marked.parse(text, { breaks: true });
+    newBubble.innerHTML = DOMPurify.sanitize(html);
+  } else {
+    newBubble.textContent = text;
+  }
   txtContainerEl.append(newBubble);
 }
 

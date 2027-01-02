@@ -28,8 +28,8 @@
   <div id="chat-area">
     <div id="txt-container">
       <!-- TESTING CHAT BUBBLES -->
-      <!-- <p class="usr">hello world</p> -->
-      <!-- <p class="bot">hello world</p> -->
+      <!-- <div class="bubble usr">hello world</div> -->
+      <!-- <div class="bubble bot">hello world</div> -->
     </div>
 
     <div id="usr-inp">
@@ -41,6 +41,8 @@
 
   <button id="show-chat" onclick="showChat()"><img src="./assets/show.png" alt=""></button>
   
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
   <script src="./background.js"></script>
   <script src="./app.js"></script>
   <script type="module" src="./model.js"></script>
